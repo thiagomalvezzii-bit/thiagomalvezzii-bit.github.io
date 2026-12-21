@@ -243,7 +243,7 @@ function startGame(){
  const floralTexture=new THREE.CanvasTexture(flowerCanvas);floralTexture.colorSpace=THREE.SRGBColorSpace;
  const floralShirt=new THREE.MeshStandardMaterial({map:floralTexture,roughness:.78});
  riickBody.material=floralShirt;
- riick.children.filter(o=>o.isGroup).forEach(p=>{const sleeve=p.children[0];if(sleeve&&sleeve.isMesh)sleeve.material=floralShirt;});
+ riick.children.filter(o=>o.isGroup).forEach((p,i)=>{if(i>=2){const sleeve=p.children[0];if(sleeve&&sleeve.isMesh)sleeve.material=floralShirt;}});
  riick.children.filter(o=>o.isGroup).forEach((p,i)=>{if(i<2){const leg=p.children[0];leg.geometry=new THREE.BoxGeometry(.2,.39,.23);leg.position.y=-.19;const shoe=new THREE.Mesh(new THREE.BoxGeometry(.23,.13,.34),mat(0xf1eee5));shoe.position.set(0,-.39,.045);p.add(shoe);}});
  const oldHair=riick.children.find(o=>o.isMesh&&o.geometry&&o.geometry.type==='SphereGeometry'&&o.position.y>1.9);
  if(oldHair)riick.remove(oldHair);
@@ -256,7 +256,7 @@ function startGame(){
  const nameTexture=new THREE.CanvasTexture(nameCanvas);nameTexture.colorSpace=THREE.SRGBColorSpace;
  const nameTag=new THREE.Sprite(new THREE.SpriteMaterial({map:nameTexture,transparent:true,depthTest:false}));
  nameTag.position.set(0,2.65,0);nameTag.scale.set(2.3,.58,1);riick.add(nameTag);
- riickActor.walk=false;
+ const riickNpc=npcActors[npcActors.length-1];riickNpc.walk=false;
 
  // Fachadas comerciais detalhadas: loja de moda e loja de equipamentos.
  const shopGlass=new THREE.MeshStandardMaterial({color:0x7fc6d8,metalness:.35,roughness:.18,transparent:true,opacity:.48});
