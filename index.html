@@ -253,6 +253,17 @@ function startGame(){
  if(oldHair)riick.remove(oldHair);
  const afro=new THREE.Mesh(new THREE.SphereGeometry(.29,18,16),mat(0x17120f));afro.scale.set(1.12,1.03,1.08);afro.position.set(0,2.01,-.015);riick.add(afro);
  for(let k=0;k<18;k++){const ang=k/18*Math.PI*2;const curl=new THREE.Mesh(new THREE.SphereGeometry(.105,8,7),mat(0x17120f));curl.position.set(Math.cos(ang)*.245,2.02+Math.sin(ang)*.12,Math.sin(ang)*.245);riick.add(curl);}
+// Rosto do Riick: olhos, sobrancelhas, nariz e sorriso visíveis também no personagem jogável.
+ const riickFace=new THREE.Group();riickFace.name='riickFace';riick.add(riickFace);
+ const faceWhite=mat(0xf7f2e9),faceDark=mat(0x211713),faceSkin=mat(0xb8754c),faceMouth=mat(0x54252a);
+ for(const ex of [-.085,.085]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.038,12,10),faceWhite);eye.scale.set(1,.78,.45);eye.position.set(ex,1.855,.201);riickFace.add(eye);
+  const pupil=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),faceDark);pupil.position.set(ex,1.852,.222);riickFace.add(pupil);
+  const brow=new THREE.Mesh(new THREE.BoxGeometry(.09,.018,.025),faceDark);brow.position.set(ex,1.925,.197);brow.rotation.z=ex<0?.12:-.12;riickFace.add(brow);
+ }
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),faceSkin);nose.scale.set(.8,1,.8);nose.position.set(0,1.79,.225);riickFace.add(nose);
+ const smile=new THREE.Mesh(new THREE.BoxGeometry(.105,.022,.018),faceMouth);smile.position.set(0,1.715,.207);riickFace.add(smile);
+
  const nameCanvas=document.createElement('canvas');nameCanvas.width=512;nameCanvas.height=128;const nameCtx=nameCanvas.getContext('2d');
  nameCtx.fillStyle='rgba(12,20,31,.88)';nameCtx.beginPath();nameCtx.roundRect(8,8,496,112,24);nameCtx.fill();
  nameCtx.strokeStyle='#8ed8f5';nameCtx.lineWidth=6;nameCtx.stroke();
