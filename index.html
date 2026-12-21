@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#354052 0,#111722 38%,var(--bg) 75%);color:#f7f7f8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px}
 main{width:min(100%,620px);text-align:center}.brand{font-weight:1000;letter-spacing:.04em;font-size:clamp(29px,7vw,50px);line-height:1.05}.brand span{color:var(--gold)}.tag{font-size:11px;letter-spacing:.22em;color:#aeb8c6;margin-top:9px}
 .hero{margin:25px auto 18px;border:1px solid #3c485b;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#26384b,#141b25);padding:30px 20px;box-shadow:0 18px 55px #0008}.hero h1{font-size:clamp(24px,5vw,38px);margin:0 0 8px}.hero p{color:#d0d7e1;margin:0 auto;max-width:440px;line-height:1.5}
-.panel{margin:18px 0;padding:20px;background:var(--panel);border:1px solid #303b4d;border-radius:15px}.btn{display:flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;border:0;border-radius:12px;padding:15px 12px;font-weight:850;font-size:14px;cursor:pointer;width:100%;margin-top:12px}.gold{background:linear-gradient(135deg,#f4b942,#d88a20);color:#17120a}.light{background:#e9edf4;color:#101722}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 4px}.insta{color:#f4b942;text-decoration:none;font-weight:800}.hidden{display:none!important}label{display:block;text-align:left;font-size:13px;color:#d5deea;margin:12px 0 5px}input{width:100%;padding:13px;border-radius:9px;border:1px solid #46536a;background:#0d131d;color:white;font:inherit}.status{font-size:13px;color:#d5deea;line-height:1.5;margin-top:12px}.footer{font-size:11px;color:#778496;margin-top:26px}.small{font-size:12px;color:var(--muted)}.linkbtn{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline;margin-top:12px}
+.panel{margin:18px 0;padding:20px;background:var(--panel);border:1px solid #303b4d;border-radius:15px}.btn{display:flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;border:0;border-radius:12px;padding:15px 12px;font-weight:850;font-size:14px;cursor:pointer;width:100%;margin-top:12px}.gold{background:linear-gradient(135deg,#f4b942,#d88a20);color:#17120a}.light{background:#e9edf4;color:#101722}.note{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 4px}.insta{color:#f4b942;text-decoration:none;font-weight:800}.hidden{display:none!important}label{display:block;text-align:left;font-size:13px;color:#d5deea;margin:12px 0 5px}input{width:100%;padding:13px;border-radius:9px;border:1px solid #46536a;background:#0d131d;color:white;font:inherit}.status{font-size:13px;color:#d5deea;line-height:1.5;margin-top:12px}.footer{font-size:11px;color:#778496;margin-top:26px}.small{font-size:12px;color:var(--muted)}#gamePanel{margin-top:18px}#gameCanvas{display:block;width:100%;height:min(62vh,520px);min-height:320px;border-radius:14px;background:#17202d;touch-action:none}.gameHud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--gold);font-weight:800;margin-bottom:10px}.gameHelp{font-size:12px;color:var(--muted);line-height:1.5}.linkbtn{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline;margin-top:12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -27,6 +27,12 @@ main{width:min(100%,620px);text-align:center}.brand{font-weight:1000;letter-spac
 <div id="loginBox" class="hidden"><h3>Login de jogador</h3><form id="login"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" required><label for="loginPassword">Senha</label><input id="loginPassword" type="password" required><button class="btn gold" type="submit">Entrar</button></form><button class="linkbtn" id="showSignup">Ainda não tenho conta</button></div>
 <div id="playerBox" class="hidden"><h3>Bem-vindo à quebrada! 🎧</h3><p id="playerInfo"></p><button class="btn light" id="logout">Sair da conta</button></div>
 <p class="status" id="accountStatus" aria-live="polite"></p><button class="linkbtn" id="editConfig">Alterar conexão do banco</button></section>
+<section class="panel hidden" id="gamePanel">
+<h2>🎮 MC SAGAZ — PRIMEIRO ROLÊ 3D</h2>
+<div class="gameHud"><span>MC SAGAZ</span><span>R$ 1.000 • NÍVEL 1</span></div>
+<canvas id="gameCanvas" aria-label="Mundo 3D do MC Sagaz"></canvas>
+<p class="gameHelp">PC: use W A S D ou as setas para andar; mova o mouse para olhar. Celular: arraste o dedo na tela para mover o MC. Explore a rua!</p>
+</section>
 <div class="footer">© MC de Quebrada: Rumo à Fama • @sagazmzofc</div>
 </main>
 <script>
@@ -53,7 +59,7 @@ $('saveConfig').addEventListener('click',()=>{
  supabaseClient.auth.getSession().then(({data})=>{if(data.session)showPlayer(data.session.user);});
 });
 function showPlayer(user){
- hide('signupBox');hide('loginBox');show('playerBox');
+ hide('signupBox');hide('loginBox');show('playerBox');show('gamePanel');
  const nick=user.user_metadata?.artist_name||'MC';
  $('playerInfo').textContent='Nome artístico: '+nick+' • '+user.email;
 }
@@ -77,4 +83,50 @@ $('logout').addEventListener('click',async()=>{await supabaseClient.auth.signOut
 $('showLogin').addEventListener('click',()=>{hide('signupBox');show('loginBox');status('accountStatus','');});
 $('showSignup').addEventListener('click',()=>{hide('loginBox');show('signupBox');status('accountStatus','');});
 $('editConfig').addEventListener('click',()=>{hide('account');show('setup');$('projectUrl').value=localStorage.getItem('mcq_supabase_url')||'';$('publicKey').value=localStorage.getItem('mcq_supabase_key')||'';});
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.getElementById('gameCanvas');
+let gameStarted=false;
+function startGame(){
+ if(gameStarted||!canvas)return;gameStarted=true;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x8a9bb0);scene.fog=new THREE.Fog(0x8a9bb0,28,95);
+ const camera=new THREE.PerspectiveCamera(65,1,0.1,150);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
+ scene.add(new THREE.HemisphereLight(0xddeaff,0x55402b,2));
+ const sun=new THREE.DirectionalLight(0xffd39a,2.5);sun.position.set(-12,24,10);sun.castShadow=true;scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(150,150),new THREE.MeshStandardMaterial({color:0x62645c}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(13,110),new THREE.MeshStandardMaterial({color:0x292d32}));road.rotation.x=-Math.PI/2;road.position.set(0,.025,-15);scene.add(road);
+ for(let z=-65;z<40;z+=9){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,4),new THREE.MeshStandardMaterial({color:0xe9d9a5}));stripe.position.set(0,.06,z);scene.add(stripe);}
+ const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.88});
+ const colors=[0xb96f45,0xd49b58,0x8d5544,0xc4a17a,0x687b77,0xd0b77c];
+ for(let side of [-1,1])for(let i=0;i<13;i++){
+  const w=5+Math.random()*4,h=5+Math.random()*12,d=5+Math.random()*5,z=-58+i*8.5;
+  const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(colors[(i+(side>0?2:0))%colors.length]));b.position.set(side*(11+Math.random()*5),h/2,z);b.castShadow=true;b.receiveShadow=true;scene.add(b);
+  for(let yy=1.8;yy<h-1;yy+=2.3)for(let xx=-w/2+1;xx<w/2-0.5;xx+=1.8){const win=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.15),mat(0x263642));win.position.set(b.position.x+xx,yy,z+d/2+.012);scene.add(win);}
+ }
+ // Protagonista 3D provisório: roupa branca, calça escura e boné MZ.
+ const mc=new THREE.Group();scene.add(mc);
+ const shirt=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.15,.55),mat(0xf0eee6));shirt.position.y=1.65;mc.add(shirt);
+ const pants=new THREE.Mesh(new THREE.BoxGeometry(.78,1.05,.48),mat(0x171a20));pants.position.y=.62;mc.add(pants);
+ for(let x of [-.27,.27]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.3,.7,.38),mat(0x171a20));leg.position.set(x,.38,0);mc.add(leg);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.38,.18,.62),mat(0xe9e9e7));shoe.position.set(x,.1,.1);mc.add(shoe);}
+ const skin=mat(0xa96d43);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),skin);head.position.y=2.48;mc.add(head);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.16,24),mat(0x101216));cap.position.y=2.78;mc.add(cap);
+ const brim=new THREE.Mesh(new THREE.BoxGeometry(.55,.06,.32),mat(0x101216));brim.position.set(0,2.72,.32);mc.add(brim);
+ const chain=new THREE.Mesh(new THREE.TorusGeometry(.23,.025,8,28),mat(0xd7d7d7));chain.position.set(0,1.95,.29);mc.add(chain);
+ const armMat=skin;for(let x of [-.68,.68]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.24,.85,.25),armMat);arm.position.set(x,1.55,0);arm.rotation.z=x<0?-.12:.12;mc.add(arm);}
+ mc.position.set(0,0,5);
+ const keys={};window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+ let drag=false,lastX=0,angle=0;canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(drag){angle-=(e.clientX-lastX)*.006;lastX=e.clientX;}});
+ function resize(){const r=canvas.getBoundingClientRect();if(r.width&&r.height){renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}}window.addEventListener('resize',resize);resize();
+ const clock=new THREE.Clock();
+ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+  if(forward||side){const dir=new THREE.Vector3(side,0,-forward).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),angle);mc.position.addScaledVector(dir,dt*5);mc.rotation.y=Math.atan2(dir.x,dir.z);}
+  mc.position.x=THREE.MathUtils.clamp(mc.position.x,-5.2,5.2);mc.position.z=THREE.MathUtils.clamp(mc.position.z,-55,30);
+  const target=new THREE.Vector3(mc.position.x+Math.sin(angle)*7,4.2,mc.position.z+Math.cos(angle)*7);camera.position.lerp(target,.12);camera.lookAt(mc.position.x,1.6,mc.position.z);
+  renderer.render(scene,camera);
+ }loop();
+}
+const gameObserver=new MutationObserver(()=>{if(!document.getElementById('gamePanel')?.classList.contains('hidden'))startGame();});
+gameObserver.observe(document.getElementById('gamePanel'),{attributes:true,attributeFilter:['class']});
 </script></body></html>
