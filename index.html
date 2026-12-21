@@ -119,7 +119,7 @@ function startGame(){
  if(gameStarted||!canvas)return;gameStarted=true;
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x8a9bb0);scene.fog=new THREE.Fog(0x8a9bb0,28,95);const cityWorld=new THREE.Group();scene.add(cityWorld);
  const camera=new THREE.PerspectiveCamera(65,1,0.1,150);
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.BasicShadowMap;
  scene.add(new THREE.HemisphereLight(0xddeaff,0x55402b,2));
  const sun=new THREE.DirectionalLight(0xffd39a,2.5);sun.position.set(-12,24,10);sun.castShadow=true;scene.add(sun);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x62645c}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;cityWorld.add(ground);
@@ -131,14 +131,15 @@ function startGame(){
  for(const z of [-75,-45,-15,15,45,75]){const street=new THREE.Mesh(new THREE.PlaneGeometry(220,11),avenueMat);street.rotation.x=-Math.PI/2;street.position.set(0,.04,z);cityWorld.add(street);for(let x=-100;x<=100;x+=14){const mark=new THREE.Mesh(new THREE.BoxGeometry(4,.035,.14),lineMat);mark.position.set(x,.07,z);cityWorld.add(mark);}}
  // Quadras residenciais e comerciais em diferentes bairros.
  const districtColors=[0xb96f45,0xd49b58,0x8d5544,0xc4a17a,0x687b77,0xd0b77c,0x657b91,0x9a765f];
+ const districtWindowMat=mat(0x263c4a),districtDoorMat=mat(0x292c32),awningMats=[0xb52d32,0x247d76,0xd39a27,0x345b9a].map(mat);
  for(const x of [-78,-45,45,78])for(const z of [-90,-60,-30,0,30,60,90]){
   const w=10+Math.random()*3,h=7+Math.random()*17,d=10+Math.random()*3;
   const building=new THREE.Group();const facade=mat(districtColors[Math.floor(Math.random()*districtColors.length)]);
-  const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),facade);block.position.y=h/2;block.castShadow=true;block.receiveShadow=true;building.add(block);
+  const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),facade);block.position.y=h/2;building.add(block);
   const frontZ=d/2+.025;
-  for(let yy=2;yy<h-1;yy+=2.7)for(let xx=-w/2+1.2;xx<w/2-0.5;xx+=2){const win=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.25),mat(0x263c4a));win.position.set(xx,yy,frontZ);building.add(win);}
-  const door=new THREE.Mesh(new THREE.BoxGeometry(1.35,2.35,.09),mat(0x292c32));door.position.set(0,1.18,frontZ+.035);building.add(door);
-  const awning=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.35,.75),mat([0xb52d32,0x247d76,0xd39a27,0x345b9a][Math.floor(Math.random()*4)]));awning.position.set(0,3.15,frontZ+.28);building.add(awning);
+  for(let yy=2;yy<h-1;yy+=4)for(let xx=-w/2+1.5;xx<w/2-0.5;xx+=3.4){const win=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.05),districtWindowMat);win.position.set(xx,yy,frontZ);building.add(win);}
+  const door=new THREE.Mesh(new THREE.BoxGeometry(1.35,2.35,.09),districtDoorMat);door.position.set(0,1.18,frontZ+.035);building.add(door);
+  const awning=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.35,.75),awningMats[Math.floor(Math.random()*awningMats.length)]);awning.position.set(0,3.15,frontZ+.28);building.add(awning);
   building.position.set(x,0,z);cityWorld.add(building);
  }
  // Pequenos parques, árvores e postes nas novas avenidas.
