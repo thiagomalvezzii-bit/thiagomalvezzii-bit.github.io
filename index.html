@@ -19,7 +19,9 @@ body{background:radial-gradient(ellipse at 50% -10%,#5a3b32 0,#172334 42%,#070a1
 <body><main>
 <div class="brand">MC DE <span>QUEBRADA</span></div><div class="tag">RUMO À FAMA • JOGO DE HIP-HOP</div>
 <section class="hero"><h1>Da quebrada para o topo. 🔥</h1><p>Monte sua carreira, vença batalhas de rima, grave seu disco, conquiste fãs e vire uma lenda do hip-hop brasileiro.</p></section>
-<section class="panel" id="gate"><h2>🔒 Acesso ao cadastro</h2><p>Para entrar na comunidade do MC de Quebrada, visite nosso Instagram oficial e siga o perfil.</p><a class="btn gold" href="https://www.instagram.com/sagazmzofc/" target="_blank" rel="noopener">📸 Seguir @sagazmzofc no Instagram</a><button class="btn light" id="confirm">Já segui — continuar</button><p class="note">Ao continuar, você confirma que seguiu o perfil. O site não consegue verificar automaticamente esse seguimento.</p></section>
+<section class="panel" id="gate"><h2>🔒 Acesso ao cadastro</h2><p>Para entrar na comunidade do MC de Quebrada, visite nosso Instagram oficial e siga o perfil.</p><a class="btn gold" href="https://www.instagram.com/sagazmzofc/" target="_blank" rel="noopener">📸 Seguir @sagazmzofc no Instagram</a><button class="btn light" id="confirm">Já segui — continuar</button>
+<button class="btn gold" id="guestPlay">🎮 JOGAR AGORA — ENTRAR COMO VISITANTE</button>
+<p class="note">Você pode jogar sem criar conta. O cadastro fica opcional para quando quiser salvar sua carreira com login.</p><p class="note">Ao continuar, você confirma que seguiu o perfil. O site não consegue verificar automaticamente esse seguimento.</p></section>
 <section class="panel hidden" id="setup"><h2>🔌 Conectar ao Supabase</h2><p class="small">Cole aqui o endereço do projeto e a chave pública (publishable ou anon). Esses dados ficam somente neste navegador.</p>
 <label for="projectUrl">Project URL</label><input id="projectUrl" type="url" placeholder="https://seu-projeto.supabase.co" autocomplete="url">
 <label for="publicKey">Publishable key / anon key</label><input id="publicKey" type="password" placeholder="sb_publishable_... ou eyJ..." autocomplete="off">
@@ -60,6 +62,7 @@ function status(id,msg){$(id).textContent=msg;}
 function show(id){$(id).classList.remove('hidden');}
 function hide(id){$(id).classList.add('hidden');}
 $('confirm').addEventListener('click',()=>{hide('gate');show('setup');});
+$('guestPlay').addEventListener('click',()=>{hide('gate');hide('setup');hide('account');show('gamePanel');});
 function connect(url,key){
  if(!window.supabase){status('setupStatus','Não foi possível carregar a biblioteca. Atualize a página e tente novamente.');return false;}
  try{supabaseClient=window.supabase.createClient(url,key);return true;}catch(e){status('setupStatus','Confira o endereço e a chave pública e tente novamente.');return false;}
