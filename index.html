@@ -139,6 +139,8 @@ function startGame(){
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x62645c}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;cityWorld.add(ground);
  const road=new THREE.Mesh(new THREE.PlaneGeometry(13,180),new THREE.MeshStandardMaterial({color:0x292d32}));road.rotation.x=-Math.PI/2;road.position.set(0,.025,-15);cityWorld.add(road);
  for(let z=-100;z<75;z+=9){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,4),new THREE.MeshStandardMaterial({color:0xe9d9a5}));stripe.position.set(0,.06,z);cityWorld.add(stripe);}
+ const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.88});
+ const solidBuildings=[];
  // EXPANSÃO MZREC: malha de avenidas, cruzamentos e novos bairros exploráveis.
  const avenueMat=new THREE.MeshStandardMaterial({color:0x292d32,roughness:.96}),lineMat=new THREE.MeshStandardMaterial({color:0xe6d6a0});
  for(const x of [-60,-30,30,60]){const avenue=new THREE.Mesh(new THREE.PlaneGeometry(12,220),avenueMat);avenue.rotation.x=-Math.PI/2;avenue.position.set(x,.035,0);cityWorld.add(avenue);for(let z=-100;z<=100;z+=12){const mark=new THREE.Mesh(new THREE.BoxGeometry(.14,.035,4),lineMat);mark.position.set(x,.065,z);cityWorld.add(mark);}}
@@ -162,8 +164,7 @@ function startGame(){
  const districtSigns=[[-45,0,'BARBEARIA'],[45,0,'PIZZARIA'],[-78,60,'CENTRO'],[78,-60,'BAIRRO MZREC']];
  for(const [x,z,label] of districtSigns){const signGroup=new THREE.Group();const board=new THREE.Mesh(new THREE.BoxGeometry(8,1.15,.22),new THREE.MeshStandardMaterial({color:0x172337,emissive:0x263c50,emissiveIntensity:.7}));board.position.y=5;signGroup.add(board);const pole=new THREE.Mesh(new THREE.BoxGeometry(.18,4,.18),mat(0x343943));pole.position.y=2;signGroup.add(pole);signGroup.position.set(x,0,z);cityWorld.add(signGroup);}
 
- const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.88});
- const colors=[0xb96f45,0xd49b58,0x8d5544,0xc4a17a,0x687b77,0xd0b77c];const solidBuildings=[];
+ const colors=[0xb96f45,0xd49b58,0x8d5544,0xc4a17a,0x687b77,0xd0b77c];
  for(let side of [-1,1])for(let i=0;i<21;i++){
   const w=5+Math.random()*4,h=5+Math.random()*12,d=5+Math.random()*5,z=-90+i*8.5;
   const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(colors[(i+(side>0?2:0))%colors.length]));b.position.set(side*(11+Math.random()*5),h/2,z);solidBuildings.push({x:b.position.x,z,w,d});b.castShadow=true;b.receiveShadow=true;cityWorld.add(b);
