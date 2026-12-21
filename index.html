@@ -111,18 +111,18 @@ body{background:radial-gradient(ellipse at 50% -10%,#5a3b32 0,#172334 42%,#070a1
 </main>
 <script>
 let supabaseClient = null;
+const SUPABASE_PROJECT_URL = 'https://tqlkkvwmflgfpazgmxbm.supabase.co';
+const SUPABASE_PUBLIC_KEY = 'sb_publishable_-WcdcnQLU_muuV5FLqX-_Q_qV8I_SJS';
 const $ = id => document.getElementById(id);
 function status(id,msg){$(id).textContent=msg;}
 function show(id){$(id).classList.remove('hidden');}
 function hide(id){$(id).classList.add('hidden');}
-$('confirm').addEventListener('click',()=>{hide('gate');if(supabaseClient){hide('setup');show('account');}else{show('setup');}});
 function connect(url,key){
  if(!window.supabase){status('setupStatus','Não foi possível carregar a biblioteca. Atualize a página e tente novamente.');return false;}
  try{supabaseClient=window.supabase.createClient(url,key);return true;}catch(e){status('setupStatus','Confira o endereço e a chave pública e tente novamente.');return false;}
 }
-const savedUrl=localStorage.getItem('mcq_supabase_url');
-const savedKey=localStorage.getItem('mcq_supabase_key');
-if(savedUrl&&savedKey&&connect(savedUrl,savedKey)){hide('setup');hide('account');show('gate');}
+connect(SUPABASE_PROJECT_URL,SUPABASE_PUBLIC_KEY);
+$('confirm').addEventListener('click',()=>{hide('gate');if(supabaseClient){hide('setup');show('account');}else{show('setup');}});
 $('saveConfig').addEventListener('click',()=>{
  const url=$('projectUrl').value.trim(),key=$('publicKey').value.trim();
  if(!url||!key){status('setupStatus','Preencha o endereço e a chave pública.');return;}
