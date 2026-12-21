@@ -393,6 +393,17 @@ function startGame(){
  const nabrisaSkirt=new THREE.Mesh(new THREE.CylinderGeometry(.43,.62,.58,20,1,false),mat(0x242b48));nabrisaSkirt.position.set(0,.91,0);nabrisaOutfit.add(nabrisaSkirt);
  const nabrisaWaist=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.09,20),mat(0xd7a84b));nabrisaWaist.position.set(0,1.22,0);nabrisaOutfit.add(nabrisaWaist);
  for(const x of [-.19,.19]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.48,5,10),skin);leg.position.set(x,.31,.015);nabrisaOutfit.add(leg);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.3,.14,.48),mat(0xc51f3a));shoe.position.set(x,.035,.1);nabrisaOutfit.add(shoe);}
+ // Braços próprios da Nabrisa; não dependem dos braços masculinos ocultados.
+ for(const side of [-1,1]){
+  const upperArm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.39,6,12),skin);
+  upperArm.position.set(side*.49,1.69,.015);upperArm.rotation.z=side*.13;nabrisaOutfit.add(upperArm);
+  const foreArm=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.34,6,12),skin);
+  foreArm.position.set(side*.57,1.31,.045);foreArm.rotation.z=side*.08;nabrisaOutfit.add(foreArm);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.095,12,10),skin);
+  hand.position.set(side*.6,1.08,.055);nabrisaOutfit.add(hand);
+  const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.19,5,10),mat(0xc51f3a));
+  sleeve.position.set(side*.46,1.83,.015);sleeve.rotation.z=side*.13;nabrisaOutfit.add(sleeve);
+ }
  const lipstick=new THREE.Mesh(new THREE.BoxGeometry(.17,.035,.035),mat(0x9f233b));lipstick.position.set(0,2.315,.324);nabrisaOutfit.add(lipstick);
  for(const x of [-.135,.135]){const lash=new THREE.Mesh(new THREE.BoxGeometry(.13,.025,.025),mat(0x17100e));lash.position.set(x,2.575,.312);lash.rotation.z=x<0?-.18:.18;nabrisaOutfit.add(lash);}
 
