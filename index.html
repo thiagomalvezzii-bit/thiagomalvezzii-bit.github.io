@@ -329,8 +329,8 @@ function startGame(){
  if(riickHead)riickHead.material=riickLightSkin;
  const oldHair=riick.children.find(o=>o.isMesh&&o.geometry&&o.geometry.type==='SphereGeometry'&&o.position.y>1.9);
  if(oldHair)riick.remove(oldHair);
- const afro=new THREE.Mesh(new THREE.SphereGeometry(.29,18,16),mat(0x17120f));afro.scale.set(1.05,.72,.78);afro.position.set(0,2.075,-.105);riick.add(afro);
- for(let k=0;k<18;k++){const ang=k/18*Math.PI*2;const curl=new THREE.Mesh(new THREE.SphereGeometry(.075,8,7),mat(0x17120f));curl.position.set(Math.cos(ang)*.235,2.105+Math.sin(ang)*.045,-.09+Math.sin(ang)*.12);riick.add(curl);}
+ const afro=new THREE.Mesh(new THREE.SphereGeometry(.34,24,20),mat(0x080808));afro.scale.set(1.16,1.02,.98);afro.position.set(0,2.12,-.105);riick.add(afro);
+ for(let k=0;k<28;k++){const ang=k/28*Math.PI*2;const curl=new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),mat(0x080808));curl.position.set(Math.cos(ang)*.305,2.13+Math.sin(ang)*.055,-.09+Math.sin(ang)*.15);riick.add(curl);}
 // Rosto do Riick: olhos, sobrancelhas, nariz e sorriso à frente da cabeça.
  const riickFace=new THREE.Group();riickFace.name='riickFace';riick.add(riickFace);
  const faceWhite=mat(0xffffff),faceDark=mat(0x17100d),faceSkin=mat(0xd9a27f),faceMouth=mat(0x54252a);
@@ -355,6 +355,7 @@ function startGame(){
  // Restaura o primeiro visual do Riick: camisa azul-clara florida, short de pagodeiro, tênis claros e cabelo black.
  // Copia o modelo original completo (incluindo rosto e proporções), sem marcador, luz ou placa duplicada.
  riick.children.filter(part=>part!==riickMarker&&part!==riickGlow&&part!==nameTag).forEach(part=>riickPlayable.add(part.clone(true)));
+ const riickPlayableName=nameTag.clone(true);riickPlayableName.position.set(0,3.02,0);riickPlayableName.scale.set(2.65,.66,1);riickPlayable.add(riickPlayableName);
  riickPlayable.scale.copy(riick.scale);
  riickPlayable.position.set(0,0,0);
 
