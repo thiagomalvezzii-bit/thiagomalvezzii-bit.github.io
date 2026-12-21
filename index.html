@@ -19,6 +19,56 @@ body{background:radial-gradient(ellipse at 50% -10%,#5a3b32 0,#172334 42%,#070a1
 #fullscreenBtn{border:1px solid #65738a;border-radius:10px;padding:9px 13px;background:#263449;color:#fff;font-weight:900;cursor:pointer;white-space:nowrap}.gameHud{align-items:center}#gamePanel:fullscreen{width:100vw;height:100dvh;max-width:none;margin:0;padding:clamp(8px,1.5vw,20px);overflow:auto;background:#090d14;border:0;border-radius:0;display:block}#gamePanel:fullscreen .gameLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:12px;align-items:start}#gamePanel:fullscreen #gameCanvas{width:100%;height:calc(100dvh - 190px);min-height:260px;max-height:none;border-radius:10px}#gamePanel:fullscreen .gameSide{max-height:calc(100dvh - 180px);overflow:auto}#gamePanel:fullscreen .mobilePad{margin:5px auto}#gamePanel:fullscreen .gameActions button{padding:10px 8px}@media(orientation:portrait){#gamePanel:fullscreen .gameLayout{grid-template-columns:1fr}#gamePanel:fullscreen #gameCanvas{height:52dvh;min-height:260px}#gamePanel:fullscreen .gameSide{max-height:none;overflow:visible}}@media(orientation:landscape) and (max-height:600px){#gamePanel:fullscreen{padding:5px}#gamePanel:fullscreen .gameHud{margin-bottom:4px}#gamePanel:fullscreen .gameLayout{grid-template-columns:minmax(0,1fr) 245px;gap:8px}#gamePanel:fullscreen #gameCanvas{height:calc(100dvh - 120px);min-height:170px}#gamePanel:fullscreen .gameSide{max-height:calc(100dvh - 115px)}#gamePanel:fullscreen .mobilePad{display:none}}
 @media(max-width:760px){#gamePanel:fullscreen .gameActions button{min-width:90px;font-size:11px;padding:10px 6px}#gamePanel:fullscreen .sceneNav button{min-width:75px;padding:8px 4px;font-size:11px}}
 /* Controles compactos estilo gamepad */.touchControls{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px;margin:7px 0;background:linear-gradient(120deg,#101925ed,#1a2636ed);border:1px solid #3b4b60;border-radius:16px;touch-action:none}.joystickWrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}.joyLabel{font-size:9px;font-weight:900;letter-spacing:.13em;color:#9eafc4}.virtualStick{width:116px;height:116px;border-radius:50%;position:relative;touch-action:none;background:radial-gradient(circle at 35% 30%,#34445b,#111a27 72%);border:2px solid #64758b;box-shadow:inset 0 3px 12px #0009,0 4px 12px #0006}.virtualStick:before{content:'';position:absolute;inset:24%;border:1px dashed #8190a455;border-radius:50%}.stickKnob{position:absolute;width:48px;height:48px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#f6cd70,#c17c1b);border:2px solid #ffe4a0;box-shadow:0 3px 9px #0008;pointer-events:none}.actionCluster{display:grid;grid-template-columns:repeat(2,minmax(64px,1fr));gap:7px;flex:1;max-width:260px}.touchAction{min-height:48px;border:1px solid #52647d;border-radius:12px;background:linear-gradient(145deg,#2b3b52,#172233);color:#fff;font-size:18px;font-weight:900;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;touch-action:none}.touchAction small{font-size:9px;letter-spacing:.03em}.touchAction:active{filter:brightness(1.3);transform:scale(.96)}.runAction{background:linear-gradient(145deg,#8c5b20,#54360f)}.jumpAction{background:linear-gradient(145deg,#b78325,#765016)}@media(max-width:760px){.touchControls{padding:7px;gap:8px}.virtualStick{width:104px;height:104px}.stickKnob{width:44px;height:44px}.actionCluster{gap:5px;max-width:230px}.touchAction{min-height:44px;font-size:16px}.touchAction small{font-size:8px}}@media(min-width:761px){.touchControls{max-width:520px}.virtualStick{width:100px;height:100px}}
+
+/* MZREC UI v44 — botões arredondados, coloridos e organizados */
+#gamePanel button,.sceneNav button,.featureGrid button,.gameActions button,.mobilePad button,.touchAction,#fullscreenBtn,.btn{
+ position:relative;isolation:isolate;border:1px solid #ffffff25;border-radius:15px;
+ font-family:inherit;font-weight:900;letter-spacing:.015em;
+ box-shadow:0 4px 0 #080d16,0 7px 14px #0005;
+ transition:transform .14s ease,filter .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+#gamePanel button:hover,.sceneNav button:hover,.featureGrid button:hover,.gameActions button:hover,.mobilePad button:hover,.touchAction:hover,#fullscreenBtn:hover,.btn:hover{
+ filter:brightness(1.13);border-color:#ffffff70;transform:translateY(-2px);
+}
+#gamePanel button:active,.sceneNav button:active,.featureGrid button:active,.gameActions button:active,.mobilePad button:active,.touchAction:active,#fullscreenBtn:active,.btn:active{
+ transform:translateY(2px) scale(.98);box-shadow:0 1px 0 #080d16,0 2px 6px #0005;
+}
+#gamePanel button:focus-visible{outline:3px solid #8ed8f5;outline-offset:3px}
+.sceneNav{gap:9px;padding:5px;margin:10px 0 12px}
+.sceneNav button{min-height:46px;padding:10px 12px;background:linear-gradient(180deg,#344b68,#1c2b40);border-color:#5b789c;color:#f7fbff;border-radius:14px}
+.sceneNav button.active{background:linear-gradient(180deg,#ffe078,#e9a82e);border-color:#fff0b5;color:#241707;box-shadow:0 4px 0 #8b5715,0 7px 14px #0005}
+.featureGrid button{min-height:54px;background:linear-gradient(155deg,#354d6b,#1a293e);border-color:#58769a;border-radius:15px;color:#fff;padding:13px 11px}
+#chooseSagaz{background:linear-gradient(145deg,#f8c94e,#bd761c);color:#241707;border-color:#ffe39b}
+#chooseNabrisa{background:linear-gradient(145deg,#f18fbd,#9b477d);color:#fff;border-color:#ffc5df}
+#chooseRiick{background:linear-gradient(145deg,#65d7ef,#267eaf);color:#071b29;border-color:#b2f1ff}
+.gameActions{gap:9px}
+.gameActions button{min-height:48px;background:linear-gradient(145deg,#ffd66a,#dc9424);color:#251707;border-color:#ffe8a6}
+.gameActions button.secondary{background:linear-gradient(145deg,#405a79,#24364f);color:#fff;border-color:#7592b4}
+#fullscreenBtn{background:linear-gradient(145deg,#4b6d91,#253c59);color:#fff;border-color:#8aaaca;padding:11px 15px}
+.touchControls{gap:clamp(8px,2vw,16px);padding:12px;background:linear-gradient(145deg,#17283c,#0c1523);border:1px solid #4b6687;border-radius:20px;box-shadow:inset 0 1px #ffffff12,0 8px 20px #0005}
+.virtualStick{background:radial-gradient(circle at 35% 28%,#526d8e,#18283d 72%);border:3px solid #8ca9ca;box-shadow:inset 0 4px 14px #0009,0 5px 12px #0007}
+.stickKnob{background:linear-gradient(145deg,#fff0a6,#e8a52c);border:2px solid #fff4c8;box-shadow:0 3px 0 #9b631a,0 5px 10px #0008}
+.actionCluster{grid-template-columns:repeat(2,minmax(72px,1fr));gap:8px;max-width:290px}
+.touchAction{min-height:62px;flex-direction:column;gap:3px;padding:8px 5px;background:linear-gradient(155deg,#47698d,#233b59);border:1px solid #83a6cc;color:#fff;font-size:22px;border-radius:16px;box-shadow:0 4px 0 #102033,0 7px 12px #0005}
+.touchAction small{font-size:9px;font-weight:1000;letter-spacing:.07em}
+.touchAction.runAction{background:linear-gradient(155deg,#ffc95b,#d98220);color:#291806;border-color:#ffe3a1;box-shadow:0 4px 0 #8e4f16,0 7px 12px #0005}
+.touchAction.jumpAction{background:linear-gradient(155deg,#8be2f4,#328dbb);color:#08202b;border-color:#c2f6ff;box-shadow:0 4px 0 #1b587b,0 7px 12px #0005}
+.mobilePad button{background:linear-gradient(145deg,#49698c,#243a56);border-color:#8ba8c8;box-shadow:0 3px 0 #101e30,0 5px 10px #0005}
+@media(max-width:760px){
+ .sceneNav{gap:6px}.sceneNav button{min-width:calc(50% - 6px);min-height:43px;font-size:12px;padding:9px 5px}
+ .featureGrid{gap:9px}.featureGrid button{min-height:58px;font-size:12px}
+ .touchControls{padding:9px 8px;gap:7px;border-radius:17px}
+ .virtualStick{width:98px;height:98px}.stickKnob{width:42px;height:42px}
+ .actionCluster{gap:6px;max-width:220px;grid-template-columns:repeat(2,minmax(68px,1fr))}
+ .touchAction{min-height:54px;font-size:19px;border-radius:14px}.touchAction small{font-size:8px}
+ .gameActions button{min-width:calc(50% - 6px);padding:11px 7px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .touchControls{padding:6px 9px;margin:4px 0}.virtualStick{width:76px;height:76px}.stickKnob{width:34px;height:34px}
+ .actionCluster{grid-template-columns:repeat(5,minmax(58px,1fr));max-width:none}
+ .touchAction{min-height:48px;font-size:17px}.touchAction small{font-size:7px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
