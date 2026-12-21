@@ -83,8 +83,8 @@ body{background:radial-gradient(ellipse at 50% -10%,#5a3b32 0,#172334 42%,#070a1
 <label for="publicKey">Publishable key / anon key</label><input id="publicKey" type="password" placeholder="sb_publishable_... ou eyJ..." autocomplete="off">
 <button class="btn gold" id="saveConfig">Conectar banco de dados</button><p class="status" id="setupStatus">Nunca coloque aqui uma chave secret ou service_role.</p></section>
 <section class="panel hidden" id="account"><h2>🎤 Entre na pista</h2>
-<div id="signupBox"><h3>Criar conta de jogador</h3><form id="signup"><label for="artist">Nome artístico</label><input id="artist" maxlength="24" placeholder="Seu nome de MC" required><label for="email">E-mail</label><input id="email" type="email" placeholder="voce@email.com" required><label for="password">Senha</label><input id="password" type="password" minlength="8" placeholder="Mínimo de 8 caracteres" required><button class="btn gold" type="submit">Criar minha conta</button></form><button class="linkbtn" id="showLogin">Já tenho conta — fazer login</button></div>
-<div id="loginBox" class="hidden"><h3>Login de jogador</h3><form id="login"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" required><label for="loginPassword">Senha</label><input id="loginPassword" type="password" required><button class="btn gold" type="submit">Entrar</button></form><button class="linkbtn" id="showSignup">Ainda não tenho conta</button></div>
+<div id="signupBox"><h3>Criar conta de jogador</h3><form id="signup"><label for="username">Nome de usuário</label><input id="username" maxlength="20" minlength="3" pattern="[A-Za-z0-9_.-]{3,20}" placeholder="Escolha seu usuário" autocomplete="username" required><label for="password">Senha</label><input id="password" type="password" minlength="8" placeholder="Mínimo de 8 caracteres" autocomplete="new-password" required><button class="btn gold" type="submit">Criar minha conta</button></form><p class="note">Cadastro somente com usuário e senha. Não pedimos e-mail.</p><button class="linkbtn" id="showLogin">Já tenho conta — fazer login</button></div>
+<div id="loginBox" class="hidden"><h3>Login de jogador</h3><form id="login"><label for="loginUsername">Nome de usuário</label><input id="loginUsername" type="text" autocomplete="username" required><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn gold" type="submit">Entrar</button></form><button class="linkbtn" id="showSignup">Ainda não tenho conta</button></div>
 <div id="playerBox" class="hidden"><h3>Bem-vindo à quebrada! 🎧</h3><p id="playerInfo"></p><button class="btn light" id="logout">Sair da conta</button></div>
 <p class="status" id="accountStatus" aria-live="polite"></p><button class="linkbtn" id="editConfig">Alterar conexão do banco</button></section>
 <section class="panel hidden" id="gamePanel">
@@ -135,25 +135,32 @@ $('saveConfig').addEventListener('click',()=>{
  hide('setup');show('account');status('accountStatus','Banco conectado neste navegador. Você já pode criar sua conta ou fazer login.');
  supabaseClient.auth.getSession().then(({data})=>{if(data.session)showPlayer(data.session.user);});
 });
+function usernameEmail(value){
+ const username=value.trim().toLowerCase();
+ if(!/^[a-z0-9_.-]{3,20}$/.test(username))throw new Error('Use de 3 a 20 caracteres: letras sem acento, números, ponto, traço ou underline.');
+ return username+'@users.mzrec.invalid';
+}
 function showPlayer(user){
  hide('signupBox');hide('loginBox');show('playerBox');show('gamePanel');
- const nick=user.user_metadata?.artist_name||'MC';
- $('playerInfo').textContent='Nome artístico: '+nick+' • '+user.email;
+ const nick=user.user_metadata?.artist_name||user.user_metadata?.username||'MC';
+ $('playerInfo').textContent='Jogador: '+nick;
 }
 $('signup').addEventListener('submit',async e=>{
  e.preventDefault();if(!supabaseClient){status('accountStatus','Conecte primeiro seu projeto Supabase.');return;}
- const artist=$('artist').value.trim(),email=$('email').value.trim(),password=$('password').value;
+ let email;try{email=usernameEmail($('username').value);}catch(err){status('accountStatus',err.message);return;}
+ const username=$('username').value.trim().toLowerCase(),password=$('password').value;
  status('accountStatus','Criando sua conta...');
- const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{artist_name:artist},emailRedirectTo:location.origin}});
- if(error){status('accountStatus','Não foi possível criar a conta: '+error.message);return;}
- if(data.session){showPlayer(data.user);status('accountStatus','Conta criada! Seu perfil artístico foi criado automaticamente.');}
- else{status('accountStatus','Cadastro iniciado! Confira seu e-mail e confirme o endereço para ativar o login. Depois volte aqui e entre com sua conta.');hide('signupBox');show('loginBox');}
+ const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username,artist_name:username}}});
+ if(error){status('accountStatus','Não foi possível criar a conta: '+(error.message.includes('already registered')?'Esse nome de usuário já está em uso.':error.message));return;}
+ if(data.session){showPlayer(data.user);status('accountStatus','Conta criada! Bem-vindo ao MZREC.');}
+ else{status('accountStatus','A confirmação de e-mail ainda está ativada no Supabase. Desative Authentication → Providers → Email → Confirm email para permitir cadastro sem e-mail.');}
 });
 $('login').addEventListener('submit',async e=>{
  e.preventDefault();if(!supabaseClient)return;
+ let email;try{email=usernameEmail($('loginUsername').value);}catch(err){status('accountStatus',err.message);return;}
  status('accountStatus','Verificando login...');
- const {data,error}=await supabaseClient.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
- if(error){status('accountStatus','Não foi possível entrar: '+error.message);return;}
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:$('loginPassword').value});
+ if(error){status('accountStatus','Não foi possível entrar. Confira usuário e senha.');return;}
  showPlayer(data.user);status('accountStatus','Login realizado com sucesso!');
 });
 $('logout').addEventListener('click',async()=>{await supabaseClient.auth.signOut();hide('playerBox');show('loginBox');status('accountStatus','Você saiu da sua conta.');});
