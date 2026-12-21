@@ -124,8 +124,9 @@ $('editConfig').addEventListener('click',()=>{hide('account');show('setup');$('p
  setInterval(check,1200);
 })();
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" onerror="document.getElementById('gameMessage').textContent='ERRO: não foi possível baixar o motor 3D. Verifique a conexão ou bloqueio do CDN.'"></script>
+<script>
+if(!window.THREE){window.addEventListener('load',()=>{const m=document.getElementById('gameMessage');if(m)m.textContent='ERRO: motor 3D não carregado. Verifique a conexão com cdn.jsdelivr.net.';});}
 const fullscreenBtn=document.getElementById('fullscreenBtn');const gamePanel=document.getElementById('gamePanel');const syncFullscreen=()=>{const active=document.fullscreenElement===gamePanel;fullscreenBtn.textContent=active?'⤢ SAIR DA TELA CHEIA':'⛶ TELA CHEIA';setTimeout(()=>window.dispatchEvent(new Event('resize')),120);};fullscreenBtn.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(gamePanel.requestFullscreen){await gamePanel.requestFullscreen();}else if(gamePanel.webkitRequestFullscreen){gamePanel.webkitRequestFullscreen();}else{document.getElementById('gameMessage').textContent='Seu navegador não permite tela cheia neste dispositivo. Use o botão de expandir do navegador.';}}catch(e){document.getElementById('gameMessage').textContent='Toque novamente para permitir a tela cheia pelo navegador.';}});document.addEventListener('fullscreenchange',syncFullscreen);window.addEventListener('orientationchange',()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),250));const canvas=document.getElementById('gameCanvas');
 let gameStarted=false;
 function startGame(){
