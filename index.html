@@ -260,7 +260,8 @@ function startGame(){
  const nameTexture=new THREE.CanvasTexture(nameCanvas);nameTexture.colorSpace=THREE.SRGBColorSpace;
  const nameTag=new THREE.Sprite(new THREE.SpriteMaterial({map:nameTexture,transparent:true,depthTest:false}));
  nameTag.position.set(0,2.65,0);nameTag.scale.set(2.3,.58,1);riick.add(nameTag);
- const riickNpc=npcActors[npcActors.length-1];riickNpc.walk=false;
+ // Riick aparece somente como personagem selecionável, sem uma cópia NPC na cidade.
+ const riickNpc=npcActors[npcActors.length-1];riickNpc.walk=false;riick.visible=false;npcActors.pop();
 
  // Fachadas comerciais detalhadas: loja de moda e loja de equipamentos.
  const shopGlass=new THREE.MeshStandardMaterial({color:0x7fc6d8,metalness:.35,roughness:.18,transparent:true,opacity:.48});
