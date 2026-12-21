@@ -124,7 +124,20 @@ $('editConfig').addEventListener('click',()=>{hide('account');show('setup');$('p
  setInterval(check,1200);
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" onerror="(function(){var m=document.getElementById('gameMessage');if(m)m.textContent='CDN principal indisponível. Tentando servidor alternativo para carregar o mundo 3D...';var f=document.createElement('script');f.src='https://unpkg.com/three@0.160.0/build/three.min.js';f.onload=function(){window.dispatchEvent(new Event('mzrec-three-ready'));};f.onerror=function(){if(m)m.textContent='NÃO FOI POSSÍVEL CARREGAR O MOTOR 3D. Verifique a internet ou tente outro navegador com WebGL.';};document.head.appendChild(f);})();"></script>
+<script>
+(function(){
+ const urls=['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','https://unpkg.com/three@0.160.0/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js'];
+ let index=0;
+ function loadNext(){
+  if(window.THREE){window.dispatchEvent(new Event('mzrec-three-ready'));return;}
+  if(index>=urls.length){const box=document.getElementById('gameMessage');if(box)box.textContent='NÃO FOI POSSÍVEL CARREGAR O MOTOR 3D. Confira a internet ou abra o MZREC em outro navegador atualizado com WebGL.';return;}
+  const script=document.createElement('script');script.src=urls[index++];
+  script.onload=()=>{if(window.THREE)window.dispatchEvent(new Event('mzrec-three-ready'));else loadNext();};
+  script.onerror=loadNext;document.head.appendChild(script);
+ }
+ loadNext();
+})();
+</script>
 <script>
 if(!window.THREE){const m=document.getElementById('gameMessage');if(m)m.textContent='Carregando o motor 3D por um servidor alternativo...';window.addEventListener('mzrec-three-ready',()=>{const p=document.getElementById('gamePanel');if(p&&!p.classList.contains('hidden'))startGame();},{once:true});}
 const fullscreenBtn=document.getElementById('fullscreenBtn');const gamePanel=document.getElementById('gamePanel');const syncFullscreen=()=>{const active=document.fullscreenElement===gamePanel;fullscreenBtn.textContent=active?'⤢ SAIR DA TELA CHEIA':'⛶ TELA CHEIA';setTimeout(()=>window.dispatchEvent(new Event('resize')),120);};fullscreenBtn.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(gamePanel.requestFullscreen){await gamePanel.requestFullscreen();}else if(gamePanel.webkitRequestFullscreen){gamePanel.webkitRequestFullscreen();}else{document.getElementById('gameMessage').textContent='Seu navegador não permite tela cheia neste dispositivo. Use o botão de expandir do navegador.';}}catch(e){document.getElementById('gameMessage').textContent='Toque novamente para permitir a tela cheia pelo navegador.';}});document.addEventListener('fullscreenchange',syncFullscreen);window.addEventListener('orientationchange',()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),250));const canvas=document.getElementById('gameCanvas');
@@ -134,7 +147,7 @@ function startGame(){
  try{
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x8a9bb0);scene.fog=new THREE.Fog(0x8a9bb0,28,95);const cityWorld=new THREE.Group();scene.add(cityWorld);
  const camera=new THREE.PerspectiveCamera(65,1,0.1,150);
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.BasicShadowMap;
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.shadowMap.enabled=false;
  scene.add(new THREE.HemisphereLight(0xddeaff,0x55402b,2));
  const sun=new THREE.DirectionalLight(0xffd39a,2.5);sun.position.set(-12,24,10);sun.castShadow=true;scene.add(sun);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x62645c}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;cityWorld.add(ground);
