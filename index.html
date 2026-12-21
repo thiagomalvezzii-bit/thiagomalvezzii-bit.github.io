@@ -289,6 +289,11 @@ document.getElementById('studioBtn').addEventListener('click',()=>{if(activeWorl
  }loop();
 }
 document.getElementById('enterMZREC')?.addEventListener('click',()=>document.getElementById('splashScreen')?.classList.add('hide'));
-const gameObserver=new MutationObserver(()=>{if(!document.getElementById('gamePanel')?.classList.contains('hidden'))startGame();});
-gameObserver.observe(document.getElementById('gamePanel'),{attributes:true,attributeFilter:['class']});
+const gamePanelObserverTarget=document.getElementById('gamePanel');
+function reportGameError(message){const box=document.getElementById('gameMessage');if(box)box.textContent='ERRO AO CARREGAR O CENÁRIO 3D: '+message+' — atualize a página e envie esta mensagem.';}
+window.addEventListener('error',e=>{if(e.message)reportGameError(e.message);});
+window.addEventListener('unhandledrejection',e=>{reportGameError(e.reason?.message||String(e.reason||'falha ao carregar recurso'));});
+const gameObserver=new MutationObserver(()=>{if(!gamePanelObserverTarget.classList.contains('hidden'))startGame();});
+gameObserver.observe(gamePanelObserverTarget,{attributes:true,attributeFilter:['class']});
+if(!gamePanelObserverTarget.classList.contains('hidden'))startGame();
 </script></body></html>
