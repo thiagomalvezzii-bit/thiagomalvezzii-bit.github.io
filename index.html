@@ -111,12 +111,26 @@ $('showLogin').addEventListener('click',()=>{hide('signupBox');show('loginBox');
 $('showSignup').addEventListener('click',()=>{hide('loginBox');show('signupBox');status('accountStatus','');});
 $('editConfig').addEventListener('click',()=>{hide('account');show('setup');$('projectUrl').value=localStorage.getItem('mcq_supabase_url')||'';$('publicKey').value=localStorage.getItem('mcq_supabase_key')||'';});
 </script>
+<script>
+(function(){
+ let shown=false;
+ const check=()=>{
+  const panel=document.getElementById('gamePanel');
+  if(!panel||panel.classList.contains('hidden')||window.__mzrecRendererReady||shown)return;
+  shown=true;
+  const box=document.getElementById('gameMessage');
+  if(box)box.textContent='O MOTOR 3D NÃO INICIOU. Verifique a conexão com a internet e se o navegador permite WebGL. Se persistir, envie esta mensagem.';
+ };
+ setInterval(check,1200);
+})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const fullscreenBtn=document.getElementById('fullscreenBtn');const gamePanel=document.getElementById('gamePanel');const syncFullscreen=()=>{const active=document.fullscreenElement===gamePanel;fullscreenBtn.textContent=active?'⤢ SAIR DA TELA CHEIA':'⛶ TELA CHEIA';setTimeout(()=>window.dispatchEvent(new Event('resize')),120);};fullscreenBtn.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(gamePanel.requestFullscreen){await gamePanel.requestFullscreen();}else if(gamePanel.webkitRequestFullscreen){gamePanel.webkitRequestFullscreen();}else{document.getElementById('gameMessage').textContent='Seu navegador não permite tela cheia neste dispositivo. Use o botão de expandir do navegador.';}}catch(e){document.getElementById('gameMessage').textContent='Toque novamente para permitir a tela cheia pelo navegador.';}});document.addEventListener('fullscreenchange',syncFullscreen);window.addEventListener('orientationchange',()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),250));const canvas=document.getElementById('gameCanvas');
 let gameStarted=false;
 function startGame(){
  if(gameStarted||!canvas)return;gameStarted=true;
+ try{
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x8a9bb0);scene.fog=new THREE.Fog(0x8a9bb0,28,95);const cityWorld=new THREE.Group();scene.add(cityWorld);
  const camera=new THREE.PerspectiveCamera(65,1,0.1,150);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.BasicShadowMap;
@@ -287,6 +301,8 @@ document.getElementById('studioBtn').addEventListener('click',()=>{if(activeWorl
   trafficVehicles.forEach(v=>{v.group.position.z+=v.speed*dt;if(v.group.position.z>72)v.group.position.z=-100;if(v.group.position.z< -100)v.group.position.z=72;v.wheels.forEach(w=>w.rotation.x+=v.speed*dt*1.5);});const focus=drivingVehicle||mc;if(drivingVehicle){mc.visible=false;const target=new THREE.Vector3(focus.position.x+Math.sin(vehicleHeading)*8,5.2,focus.position.z+Math.cos(vehicleHeading)*8);camera.position.lerp(target,.12);camera.lookAt(focus.position.x,1,focus.position.z);}else{mc.visible=true;const target=new THREE.Vector3(mc.position.x+Math.sin(angle)*7,4.2,mc.position.z+Math.cos(angle)*7);camera.position.lerp(target,.12);camera.lookAt(mc.position.x,1.6,mc.position.z);}
   renderer.render(scene,camera);
  }loop();
+ window.__mzrecRendererReady=true;
+ }catch(err){gameStarted=false;const box=document.getElementById('gameMessage');if(box)box.textContent='FALHA NO 3D: '+(err?.message||String(err));console.error('MZREC 3D:',err);}
 }
 document.getElementById('enterMZREC')?.addEventListener('click',()=>document.getElementById('splashScreen')?.classList.add('hide'));
 const gamePanelObserverTarget=document.getElementById('gamePanel');
