@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b10">
-<title>MC de Quebrada — Rumo à Fama</title>
+<title>MZREC — Jogo de Hip-Hop</title>
 <style>
 :root{--gold:#f4b942;--bg:#090b10;--panel:#151c28;--muted:#aab5c3}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#354052 0,#111722 38%,var(--bg) 75%);color:#f7f7f8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -17,9 +17,9 @@ body{background:radial-gradient(ellipse at 50% -10%,#5a3b32 0,#172334 42%,#070a1
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><main>
-<div class="brand">MC DE <span>QUEBRADA</span></div><div class="tag">RUMO À FAMA • JOGO DE HIP-HOP</div>
+<div class="brand"><span>MZREC</span></div><div class="tag">JOGO DE HIP-HOP • MC SAGAZ</div>
 <section class="hero"><h1>Da quebrada para o topo. 🔥</h1><p>Monte sua carreira, vença batalhas de rima, grave seu disco, conquiste fãs e vire uma lenda do hip-hop brasileiro.</p></section>
-<section class="panel" id="gate"><h2>🔒 Acesso ao cadastro</h2><p>Para entrar na comunidade do MC de Quebrada, visite nosso Instagram oficial e siga o perfil.</p><a class="btn gold" href="https://www.instagram.com/sagazmzofc/" target="_blank" rel="noopener">📸 Seguir @sagazmzofc no Instagram</a><button class="btn light" id="confirm">Já segui — continuar</button>
+<section class="panel" id="gate"><h2>🔒 Acesso ao cadastro</h2><p>Para entrar na comunidade MZREC, visite nosso Instagram oficial e siga o perfil.</p><a class="btn gold" href="https://www.instagram.com/sagazmzofc/" target="_blank" rel="noopener">📸 Seguir @sagazmzofc no Instagram</a><button class="btn light" id="confirm">Já segui — continuar</button>
 <button class="btn gold" id="guestPlay">🎮 JOGAR AGORA — ENTRAR COMO VISITANTE</button>
 <p class="note">Você pode jogar sem criar conta. O cadastro fica opcional para quando quiser salvar sua carreira com login.</p><p class="note">Ao continuar, você confirma que seguiu o perfil. O site não consegue verificar automaticamente esse seguimento.</p></section>
 <section class="panel hidden" id="setup"><h2>🔌 Conectar ao Supabase</h2><p class="small">Cole aqui o endereço do projeto e a chave pública (publishable ou anon). Esses dados ficam somente neste navegador.</p>
@@ -53,7 +53,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#5a3b32 0,#172334 42%,#070a1
 <button class="btn gold" id="claimSpotifyReward" disabled>💰 CONFIRMAR E GANHAR R$ 1.000</button>
 <p id="spotifyMissionStatus" class="status" aria-live="polite">Abra o perfil no Spotify. Depois de seguir, marque a confirmação.</p>
 </div><div class="gameLayout"><div><canvas id="gameCanvas" aria-label="Mundo 3D do MC Sagaz"></canvas><div class="mobilePad" aria-label="Controles direcionais"><button data-move="w">▲</button><div><button data-move="a">◀</button><button data-move="s">▼</button><button data-move="d">▶</button></div></div><div class="gameActions"><button id="jumpBtn">PULAR</button><button id="runBtn" class="secondary">CORRER</button><button id="rapBtn">BATALHA DE RIMA</button></div><p id="gameMessage" class="gameHelp">PC: W A S D para andar, Shift para correr e Espaço para pular. Arraste o mouse para olhar. No celular, use os botões e arraste a tela.</p><div id="rapChallenge" class="hidden"><strong>🎤 DESAFIO DE RIMA</strong><p>O rival lançou: “Na quebrada eu cheguei, minha história vou contar...”</p><button id="rhymeBtn" class="btn gold">MANDAR MINHA RIMA</button></div></div><aside class="gameSide"><div class="panel" style="text-align:left"><h3 style="margin-top:0;color:var(--gold)">⭐ CARREIRA DO MC</h3><div class="statPills"><span id="fanStat">FÃS 0</span><span id="levelStat">NÍVEL 1</span></div><p class="small">Progresso de fama</p><div class="progressLine"><span id="fameProgress"></span></div><p id="careerStatus" class="status">Sua jornada começa na praça. Conquiste respeito e faça seu nome.</p></div><div class="panel" style="text-align:left"><h3 style="margin-top:0;color:var(--gold)">🏙️ CENTRAL DE ATIVIDADES</h3><div class="featureGrid"><button id="studioBtn">🎙️ GRAVAR MÚSICA<br><small>Investir R$ 200</small></button><button id="showBtn">🎆 FAZER SHOW<br><small>Ganhar cachê</small></button><button id="shopBtn">🧢 LOJA DE ROUPAS<br><small>Comprar visual R$ 600</small></button><button id="saveBtn">💾 SALVAR CARREIRA<br><small>Guardar progresso</small></button></div><p id="activityStatus" class="status" aria-live="polite">Explore a cidade e escolha sua próxima atividade.</p></div></aside></div></section>
-<div class="footer">© MC de Quebrada: Rumo à Fama • @sagazmzofc</div>
+<div class="footer">© MZREC • JOGO DE HIP-HOP • @sagazmzofc</div>
 </main>
 <script>
 let supabaseClient = null;
@@ -164,7 +164,7 @@ document.getElementById('studioBtn').addEventListener('click',()=>{if(recorded){
  const igLinks=[...document.querySelectorAll('#instagramMission a')];
  igLinks[0].addEventListener('click',()=>{igPhoto.disabled=false;igStatus.textContent='Depois de curtir uma foto, marque a confirmação.';});
  igLinks[1].addEventListener('click',()=>{igVideo.disabled=false;igStatus.textContent='Depois de curtir um vídeo, marque a confirmação.';});
- document.getElementById('igShare').addEventListener('click',async()=>{const shareData={title:'MC de Quebrada — @sagazmzofc',text:'Conheça o MC SAGAZ no Instagram!',url:'https://www.instagram.com/sagazmzofc/'};try{if(navigator.share){await navigator.share(shareData);igShared.disabled=false;igStatus.textContent='Compartilhamento iniciado. Confirme depois de compartilhar.';}else{await navigator.clipboard.writeText(shareData.url);igShared.disabled=false;igStatus.textContent='Link copiado! Cole e compartilhe no Instagram ou em outro aplicativo.';}}catch(e){igStatus.textContent='Compartilhamento cancelado. Tente novamente.';}});
+ document.getElementById('igShare').addEventListener('click',async()=>{const shareData={title:'MZREC — @sagazmzofc',text:'Conheça o MC SAGAZ no Instagram!',url:'https://www.instagram.com/sagazmzofc/'};try{if(navigator.share){await navigator.share(shareData);igShared.disabled=false;igStatus.textContent='Compartilhamento iniciado. Confirme depois de compartilhar.';}else{await navigator.clipboard.writeText(shareData.url);igShared.disabled=false;igStatus.textContent='Link copiado! Cole e compartilhe no Instagram ou em outro aplicativo.';}}catch(e){igStatus.textContent='Compartilhamento cancelado. Tente novamente.';}});
  const checkIg=()=>{igClaim.disabled=!(igPhoto.checked&&igVideo.checked&&igShared.checked);};
  const spotifyFollowed=document.getElementById('spotifyFollowed'),spotifyClaim=document.getElementById('claimSpotifyReward'),spotifyStatus=document.getElementById('spotifyMissionStatus');
  document.getElementById('spotifyArtistLink').addEventListener('click',()=>{spotifyFollowed.disabled=false;spotifyStatus.textContent='Depois de seguir SAGAZ MZ, marque a confirmação.';});
