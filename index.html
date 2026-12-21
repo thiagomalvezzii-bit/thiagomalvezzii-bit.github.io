@@ -41,6 +41,13 @@ main{width:min(100%,620px);text-align:center}.brand{font-weight:1000;letter-spac
 <label style="display:flex;gap:9px;align-items:center"><input type="checkbox" id="igShared" disabled style="width:auto"> Compartilhei o perfil</label>
 <button class="btn gold" id="claimInstagramReward" disabled>💰 RESGATAR R$ 500</button>
 <p id="igMissionStatus" class="status" aria-live="polite">Abra cada tarefa acima para liberar as confirmações.</p>
+</div><div class="panel hidden" id="spotifyMission" style="text-align:left;margin:10px 0;padding:14px">
+<h3 style="margin:0 0 8px;color:var(--gold)">🎧 ATALHO VIP — SEGUIR SAGAZ MZ</h3>
+<p class="gameHelp">Siga SAGAZ MZ no Spotify e confirme aqui para ganhar R$ 1.000 e liberar a próxima fase.</p>
+<a class="btn gold" id="spotifyArtistLink" href="https://open.spotify.com/intl-pt/artist/5spQmjYQS3OaBmeQ4Zg9KC?si=qwJyStkRQB-zCg_riCjmtQ" target="_blank" rel="noopener">🎵 ABRIR SAGAZ MZ NO SPOTIFY</a>
+<label style="display:flex;gap:9px;align-items:center"><input type="checkbox" id="spotifyFollowed" disabled style="width:auto"> Já segui SAGAZ MZ no Spotify</label>
+<button class="btn gold" id="claimSpotifyReward" disabled>💰 CONFIRMAR E GANHAR R$ 1.000</button>
+<p id="spotifyMissionStatus" class="status" aria-live="polite">Abra o perfil no Spotify. Depois de seguir, marque a confirmação.</p>
 </div><canvas id="gameCanvas" aria-label="Mundo 3D do MC Sagaz"></canvas>
 <div class="gameActions"><button id="jumpBtn">PULAR</button><button id="runBtn" class="secondary">CORRER</button><button id="rapBtn">BATALHA DE RIMA</button></div><p id="gameMessage" class="gameHelp">PC: W A S D para andar, Shift para correr e Espaço para pular. Arraste o mouse para olhar. No celular, use os botões e arraste a tela.</p><div id="rapChallenge" class="hidden"><strong>🎤 DESAFIO DE RIMA</strong><p>O rival lançou: “Na quebrada eu cheguei, minha história vou contar...”</p><button id="rhymeBtn" class="btn gold">MANDAR MINHA RIMA</button></div>
 </section>
@@ -149,6 +156,11 @@ function startGame(){
  igLinks[1].addEventListener('click',()=>{igVideo.disabled=false;igStatus.textContent='Depois de curtir um vídeo, marque a confirmação.';});
  document.getElementById('igShare').addEventListener('click',async()=>{const shareData={title:'MC de Quebrada — @sagazmzofc',text:'Conheça o MC SAGAZ no Instagram!',url:'https://www.instagram.com/sagazmzofc/'};try{if(navigator.share){await navigator.share(shareData);igShared.disabled=false;igStatus.textContent='Compartilhamento iniciado. Confirme depois de compartilhar.';}else{await navigator.clipboard.writeText(shareData.url);igShared.disabled=false;igStatus.textContent='Link copiado! Cole e compartilhe no Instagram ou em outro aplicativo.';}}catch(e){igStatus.textContent='Compartilhamento cancelado. Tente novamente.';}});
  const checkIg=()=>{igClaim.disabled=!(igPhoto.checked&&igVideo.checked&&igShared.checked);};
+ const spotifyFollowed=document.getElementById('spotifyFollowed'),spotifyClaim=document.getElementById('claimSpotifyReward'),spotifyStatus=document.getElementById('spotifyMissionStatus');
+ document.getElementById('spotifyArtistLink').addEventListener('click',()=>{spotifyFollowed.disabled=false;spotifyStatus.textContent='Depois de seguir SAGAZ MZ, marque a confirmação.';});
+ spotifyFollowed.addEventListener('change',()=>{spotifyClaim.disabled=!spotifyFollowed.checked;});
+ spotifyClaim.addEventListener('click',()=>{if(!spotifyFollowed.checked||window.spotifyRewardClaimed)return;money+=1000;window.spotifyRewardClaimed=true;updateMission();spotifyStatus.textContent='🎉 R$ 1.000 recebidos! Próxima fase liberada.';spotifyClaim.textContent='✅ RECOMPENSA RESGATADA';spotifyClaim.disabled=true;document.getElementById('gameMessage').textContent='🎧 Atalho VIP concluído! Próxima fase desbloqueada.';});
+ 
  [igPhoto,igVideo,igShared].forEach(el=>el.addEventListener('change',checkIg));
  igClaim.addEventListener('click',()=>{if(igClaim.disabled||missionWon===false)return;if(!window.instagramRewardClaimed){money+=500;window.instagramRewardClaimed=true;updateMission();igStatus.textContent='🎉 R$ 500 liberados para a próxima missão!';igClaim.textContent='✅ RECOMPENSA RESGATADA';igClaim.disabled=true;}});
  let drag=false,lastX=0,angle=0;canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(drag){angle-=(e.clientX-lastX)*.006;lastX=e.clientX;}});
