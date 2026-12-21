@@ -273,10 +273,10 @@ function startGame(){
  parkWater.rotation.x=-Math.PI/2;parkWater.scale.set(13,8,1);parkWater.position.set(-38,.035,-20);cityWorld.add(parkWater);
  const shore=new THREE.Mesh(new THREE.RingGeometry(.94,1.13,64),mat(0x8caa72));shore.rotation.x=-Math.PI/2;shore.scale.set(13,8,1);shore.position.set(-38,.02,-20);cityWorld.add(shore);
  for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+Math.random()*.35,0),mat(i%2?0x777d75:0x9a927e));rock.position.set(-38+Math.cos(a)*13.2,.22,-20+Math.sin(a)*8.1);rock.scale.y=.55;cityWorld.add(rock);}
- const bridge=new THREE.Group();addBox(bridge,22,.42,2.8,0x805735,0,.62,0);
- for(let x=-10.2;x<=10.2;x+=1.15)addBox(bridge,.12,.08,2.72,0xb58a55,x,.86,0);
- for(const side of [-1,1]){addBox(bridge,22,.18,.18,0x65452f,0,1.8,side*1.28);for(let x=-10.3;x<=10.3;x+=2.5)addBox(bridge,.18,1.25,.18,0x65452f,x,1.28,side*1.28);}
- bridge.position.set(-38,0,-20);cityWorld.add(bridge);
+ const parkBridge=new THREE.Group();addBox(parkBridge,22,.42,2.8,0x805735,0,.62,0);
+ for(let x=-10.2;x<=10.2;x+=1.15)addBox(parkBridge,.12,.08,2.72,0xb58a55,x,.86,0);
+ for(const side of [-1,1]){addBox(parkBridge,22,.18,.18,0x65452f,0,1.8,side*1.28);for(let x=-10.3;x<=10.3;x+=2.5)addBox(parkBridge,.18,1.25,.18,0x65452f,x,1.28,side*1.28);}
+ parkBridge.position.set(-38,0,-20);cityWorld.add(parkBridge);
  // Patos, cachorros e gatos animados no parque.
  const cityAnimals=[];
  const makeAnimal=(kind,x,z,color)=>{
