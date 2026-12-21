@@ -229,9 +229,13 @@ function startGame(){
  ];
  neighborhoodCrowd.forEach(([x,z,color],i)=>makeNpc(cityWorld,x,z,color,0x242936,i*.73,.9+((i%3)*.04)));
  // Personagem especial: Riick Almeida, visual de pagodeiro.
- const riickActor=makeNpc(cityWorld,-5,-15,0x9fdcf3,0x293b57,1.2,1);
+ const riickActor=makeNpc(cityWorld,3,1,0x9fdcf3,0x293b57,1.2,1.25);
  const riick=riickActor;
  riick.userData.npcName='Riick Almeida';
+ // Marcador luminoso para localizar o Riick facilmente perto do ponto inicial.
+ const riickMarker=new THREE.Mesh(new THREE.RingGeometry(.62,.82,40),new THREE.MeshBasicMaterial({color:0x35d9ff,side:THREE.DoubleSide}));
+ riickMarker.rotation.x=-Math.PI/2;riickMarker.position.y=.045;riick.add(riickMarker);
+ const riickGlow=new THREE.PointLight(0x35cfff,1.8,7);riickGlow.position.set(0,2.1,0);riick.add(riickGlow);
  const riickBody=riick.children[0];
  const flowerCanvas=document.createElement('canvas');flowerCanvas.width=256;flowerCanvas.height=256;
  const flowerCtx=flowerCanvas.getContext('2d');flowerCtx.fillStyle='#a9def4';flowerCtx.fillRect(0,0,256,256);
