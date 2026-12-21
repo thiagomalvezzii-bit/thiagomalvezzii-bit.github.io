@@ -156,7 +156,7 @@ function startGame(){
  const makeNpc=(group,x,z,shirtColor,pantsColor,phase=0,scale=1)=>{
   const person=new THREE.Group();
   const torso=new THREE.Mesh(new THREE.BoxGeometry(.62,.82,.36),mat(shirtColor));torso.position.y=1.18;person.add(torso);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.22,14,12),skin);head.position.y=1.82;person.add(head);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.22,14,12),mat(0xb8754c));head.position.y=1.82;person.add(head);
   const hair=new THREE.Mesh(new THREE.SphereGeometry(.225,14,10),mat(0x211914));hair.scale.set(1,.55,1);hair.position.set(0,1.96,-.015);person.add(hair);
   const legPivots=[];
   for(const lx of [-.17,.17]){const pivot=new THREE.Group();pivot.position.set(lx,.82,0);person.add(pivot);const leg=new THREE.Mesh(new THREE.BoxGeometry(.2,.66,.23),mat(pantsColor));leg.position.y=-.32;pivot.add(leg);legPivots.push(pivot);}
